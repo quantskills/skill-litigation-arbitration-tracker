@@ -1,13 +1,45 @@
 ---
 name: skill-litigation-arbitration-tracker
-description: >-
-  Analyze litigation, arbitration, criminal proceedings, regulatory investigations and enforcement
-  involving global listed companies, then produce source-traceable case data, materiality scores and
-  investment-research memos. Use when a user asks about corporate lawsuits, legal or regulatory risk,
-  case status, financial or operational exposure, event-driven investment implications, stock-relevant
-  legal catalysts, or monitoring items. Supports U.S., mainland China and Hong Kong source routing plus
-  best-effort research in other jurisdictions. Do not use for personal legal advice, litigation strategy,
-  pure stock-price lookup, or legal questions unrelated to a listed-company investment research task.
+description: Track and evaluate litigation, arbitration, criminal proceedings, and regulatory enforcement events for global listed companies with source-traceable case schemas and materiality scoring. Use when auditing corporate legal or regulatory event risks.
+quantSkills:
+  schema_version: "2.0.0"
+  organization: quantskills
+  organization_url: https://github.com/quantskills
+  repository: skill-litigation-arbitration-tracker
+  repository_url: https://github.com/quantskills/skill-litigation-arbitration-tracker
+  project_type: skill
+  license: GPL-3.0-only
+  maintainer: LiangShuYuan / Jahseh
+  catalog:
+    category: "04"
+    subcategory: 04.corporate-event
+  workflow:
+    primary_stage: monitoring
+    workflow_stages:
+    - data-ingestion
+    - monitoring
+    - risk
+    - reporting
+  tags:
+  - litigation
+  - arbitration
+  - regulatory-risk
+  - corporate-events
+  - due-diligence
+  requires: []
+  summary_zh: 追踪全球上市公司诉讼、仲裁与监管执法事件，输出可溯源案件结构化数据、重大性评估与风险报告。
+  summary_en: Tracks global listed-company litigation, arbitration, and regulatory enforcement with source-traceable case schemas and materiality scoring.
+  status: active
+  validation_level: listed
+  maintainer_type: community
+  platforms:
+  - cursor
+  - claude-code
+  - codex
+  - hermes
+  - openclaw
+  interface:
+    mode: natural-language
 ---
 
 # Global Litigation and Arbitration Investment Research
@@ -84,3 +116,14 @@ Read [the scoring framework](references/risk_framework.md).
 - [Bundle validator](scripts/validate_output.py)
 - [Memo renderer](scripts/generate_report.py)
 - [Panda adapter](scripts/query_litigation_arbitration.py)
+
+## 风险边界、社区声明与开源协议
+
+- **数据来源**：Public court dockets, exchange disclosures, regulatory enforcement notices, and optional PandaData corporate announcements (`references/legal_sources.md`).
+- **核心假设**：Public filings and official court/regulator notices represent authoritative event status as of the citation date.
+- **关键参数**：Claim-amount materiality ratios, jurisdiction filters, case-stage weights, and time-window boundaries defined in `references/risk_framework.md`.
+- **适用限制**：Coverage depends on public disclosure completeness; confidential arbitrations or unannounced investigations cannot be detected.
+- **风险边界**：For quantitative event-risk research and due diligence only; does not constitute legal advice or investment advice.
+- **非投资建议声明**：本仓库内容仅用于量化研究与教育学习，**不构成任何投资建议**、交易要约或收益承诺；历史回测与样本研究不代表未来表现。
+- **社区项目状态**：本项目由量枢院（PandaAI 生态下的 AI 量化研究共创社区，非 QuantSkills 下属机构）成员 **Jahseh** 共创贡献，属于 QuantSkills 社区项目（Community Project），未宣称获得 QuantSkills 官方认证或背书。
+- **开源协议**：本项目采用 [GNU GPL-3.0-only](LICENSE) 开源协议。
